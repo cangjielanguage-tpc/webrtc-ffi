@@ -80,7 +80,7 @@ public struct CJ_MediaTrackConstraintSet{
     */
     
     public init(width!: Float64 = 0.0, height!: Float64 = 0.0, aspectRatio!: Float64 = 0.0, frameRate!: Float64 = 0.0,
-        facingMode!: String = "",
+        facingMode!: facingModes = facingModes.USER,
         resizeMode!: String = "",
         sampleRate!: Int64 = 0,
         sampleSize!: Int64 = 0,
@@ -91,7 +91,7 @@ public struct CJ_MediaTrackConstraintSet{
         channelCount!: Int64 = 0,
         deviceId!: String = "",
         groupId!: String = "",
-        ohosScreenCaptureMode!: String = "",
+        ohosScreenCaptureMode!: ohosScreenCaptureModes = ohosScreenCaptureModes.HOME_SCREEN,
         ohosScreenCaptureDisplayId!: Int64 = 0,
         ohosScreenCaptureMissionId!: String = "",
         ohosScreenCaptureWindowFilter!: String = "",

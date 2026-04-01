@@ -558,7 +558,7 @@ class EntryView {
             this.localAudioTrack = this.pcf.getOrThrow().createAudioTrack("audio", this.localAudioSource.getOrThrow())
         }
         if (this.localCameraVideoTrack.isNone()) {
-            this.localVideoSource = this.pcf.getOrThrow().createVideoSource(CJ_MediaTrackConstraintSet(width:1280, height:720, facingMode:"user"), false)
+            this.localVideoSource = this.pcf.getOrThrow().createVideoSource(CJ_MediaTrackConstraintSet(width:1280, height:720, facingMode:facingModes.USER), false)
             this.localCameraVideoTrack = this.pcf.getOrThrow().createVideoTrack("video", this.localVideoSource.getOrThrow())
             this.mXComponentController1.setVideoTrack(this.localCameraVideoTrack.getOrThrow())
             this.mXComponentController1.setMirror(true)

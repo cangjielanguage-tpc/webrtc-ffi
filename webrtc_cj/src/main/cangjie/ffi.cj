@@ -71,7 +71,7 @@ public struct CJ_ReturnArray {
 }
 
 @C // see ffi_define_struct.h
-public struct CJ_MediaTrackConstraintSet {
+public struct CJToCpp_MediaTrackConstraintSet {
     public var width: Int32
     public var height: Int32
     public var aspectRatio: Float64
@@ -96,7 +96,7 @@ public struct CJ_MediaTrackConstraintSet {
     public var ohosScreenCaptureAutoRotation: Bool
 
     public init(width!: Int32 = 0, height!: Int32 = 0, aspectRatio!: Float64 = 0.0, frameRate!: Float64 = 0.0,
-        facingMode!: String = "",
+        facingMode!: String = facingModes.USER.toString(),
         resizeMode!: String = "",
         sampleRate!: Int32 = 0,
         sampleSize!: Int32 = 0,
@@ -107,7 +107,7 @@ public struct CJ_MediaTrackConstraintSet {
         channelCount!: Int32 = 0,
         deviceId!: String = "",
         groupId!: String = "",
-        ohosScreenCaptureMode!: String = "",
+        ohosScreenCaptureMode!: String = ohosScreenCaptureModes.HOME_SCREEN.toString(),
         ohosScreenCaptureDisplayId!: Int32 = 0,
         ohosScreenCaptureMissionId!: String = "",
         ohosScreenCaptureWindowFilter!: String = "",
@@ -139,6 +139,74 @@ public struct CJ_MediaTrackConstraintSet {
     }
 }
 
+public struct CJ_MediaTrackConstraintSet {
+    public var width: Int32
+    public var height: Int32
+    public var aspectRatio: Float64
+    public var frameRate: Float64
+    public var facingMode: facingModes
+    public var resizeMode: String
+    public var sampleRate: Int32
+    public var sampleSize: Int32
+    public var echoCancellation: Bool
+    public var autoGainControl: Bool
+    public var noiseSuppression: Bool
+    public var latency: Float64
+    public var channelCount: Int32
+    public var deviceId: String
+    public var groupId: String
+    public var ohosScreenCaptureMode: ohosScreenCaptureModes
+    public var ohosScreenCaptureDisplayId: Int32
+    public var ohosScreenCaptureMissionId: String
+    public var ohosScreenCaptureWindowFilter: String
+    public var ohosScreenCaptureAudioFilter: String
+    public var ohosScreenCaptureSkipPrivacyMode: String
+    public var ohosScreenCaptureAutoRotation: Bool
+
+    public init(width!: Int32 = 0, height!: Int32 = 0, aspectRatio!: Float64 = 0.0, frameRate!: Float64 = 0.0,
+        facingMode!: facingModes = facingModes.USER,
+        resizeMode!: String = "",
+        sampleRate!: Int32 = 0,
+        sampleSize!: Int32 = 0,
+        echoCancellation!: Bool = false,
+        autoGainControl!: Bool = false,
+        noiseSuppression!: Bool = false,
+        latency!: Float64 = 0.0,
+        channelCount!: Int32 = 0,
+        deviceId!: String = "",
+        groupId!: String = "",
+        ohosScreenCaptureMode!: ohosScreenCaptureModes = ohosScreenCaptureModes.HOME_SCREEN,
+        ohosScreenCaptureDisplayId!: Int32 = 0,
+        ohosScreenCaptureMissionId!: String = "",
+        ohosScreenCaptureWindowFilter!: String = "",
+        ohosScreenCaptureAudioFilter!: String = "",
+        ohosScreenCaptureSkipPrivacyMode!: String = "",
+        ohosScreenCaptureAutoRotation!: Bool = false) {
+        this.width = width
+        this.height = height
+        this.aspectRatio = aspectRatio
+        this.frameRate = frameRate
+        this.facingMode = facingMode
+        this.resizeMode = resizeMode
+        this.sampleRate = sampleRate
+        this.sampleSize = sampleSize
+        this.echoCancellation = echoCancellation
+        this.autoGainControl = autoGainControl
+        this.noiseSuppression = noiseSuppression
+        this.latency = latency
+        this.channelCount = channelCount
+        this.deviceId = deviceId
+        this.groupId = groupId
+        this.ohosScreenCaptureMode = ohosScreenCaptureMode
+        this.ohosScreenCaptureDisplayId = ohosScreenCaptureDisplayId
+        this.ohosScreenCaptureMissionId = ohosScreenCaptureMissionId
+        this.ohosScreenCaptureWindowFilter = ohosScreenCaptureWindowFilter
+        this.ohosScreenCaptureAudioFilter = ohosScreenCaptureAudioFilter
+        this.ohosScreenCaptureSkipPrivacyMode = ohosScreenCaptureSkipPrivacyMode
+        this.ohosScreenCaptureAutoRotation = ohosScreenCaptureAutoRotation
+    }
+}
+
 @C // see ffi_define_struct.h
 public struct CJ_SupportedConstraints {
     public let name: CString = unsafe {zeroValue<CString>()}
@@ -157,12 +225,11 @@ public struct CJ_RTCSessionDescription {
         unsafe {
             this.sdp = LibC.mallocCString(sdp)
             this.sdp_size = UInt64(sdp.size)
-            this.RTCSdpType =LibC.mallocCString(RTCSdpType)
+            this.RTCSdpType = LibC.mallocCString(RTCSdpType)
             this.RTCSdpType_size = UInt64(RTCSdpType.size)
             this.undefined = false
         }
     }
-
 }
 
 @C
@@ -347,21 +414,21 @@ struct CJ_RTCConfiguration {
 
 @C
 public struct CJ_TO_CPP_DisplayMediaStreamOptions {
-    let obj: CJ_MediaTrackConstraintSet
+    let obj: CJToCpp_MediaTrackConstraintSet
     let boolean: Bool
     let isBool: Bool
-    public init(mtc: CJ_MediaTrackConstraintSet) {
+    public init(mtc: CJToCpp_MediaTrackConstraintSet) {
         this.obj = mtc
         this.boolean = false
         this.isBool = false
     }
     public init(boolean: Bool) {
-        this.obj = unsafe {zeroValue<CJ_MediaTrackConstraintSet>()}
+        this.obj = unsafe {zeroValue<CJToCpp_MediaTrackConstraintSet>()}
         this.boolean = boolean
         this.isBool = true
     }
     public init() {
-        this.obj = unsafe {zeroValue<CJ_MediaTrackConstraintSet>()}
+        this.obj = unsafe {zeroValue<CJToCpp_MediaTrackConstraintSet>()}
         this.boolean = true
         this.isBool = true
     }

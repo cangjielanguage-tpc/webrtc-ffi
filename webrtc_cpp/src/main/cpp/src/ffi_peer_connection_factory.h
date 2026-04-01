@@ -19,12 +19,9 @@
 #include "api/peer_connection_interface.h"
 #include "rtc_base/socket_server.h"
 #include "video/video_track_source.h"
-#include "hilog/log.h"
 #include "ffi_define_struct.h"
 #include "ffi_peer_connection.h"
 #include "webrtc_func.h"
-
-#define OHOS_LOG_DOMAIN 0xD001234
 
 namespace webrtc {
 enum class NakedValueDisposition {
@@ -101,15 +98,15 @@ void ffiValidateAndCopyConstraint(double ffiCreateVideoSourceDouble,
 void ffiCopyLongConstraint(int32_t value, NakedValueDisposition nakedTreatment, LongConstraint& constraint);
 void ffiCopyDoubleConstraint(double value, NakedValueDisposition nakedTreatment, DoubleConstraint& constraint);
 
-bool ffiValidateAndCopyStringConstraint(CHAR_PTR ffiCreateVideoSourceChar,
+bool ffiValidateAndCopyStringConstraint(std::string ffiCreateVideoSourceString,
     NakedValueDisposition nakedTreatment,
     StringConstraint& constraint,
     std::string& errorMessage);
 
-bool ffiValidateStringConstraint(CHAR_PTR ffiCreateVideoSourceChar,
+bool ffiValidateStringConstraint(std::string ffiCreateVideoSourceString,
     std::string& errorMessage);
 
-bool ffiValidateAndCopyConstraintSetExtension(CJ_MediaTrackConstraintSet cjMediaTrackConstraintSet,
+bool ffiValidateAndCopyConstraintSetExtension(CJToCpp_MediaTrackConstraintSet cjMediaTrackConstraintSet,
     NakedValueDisposition nakedTreatment,
     MediaTrackConstraintSet& trackConstraints,
     std::string& errorMessage);

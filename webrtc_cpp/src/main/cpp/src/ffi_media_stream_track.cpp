@@ -2,9 +2,9 @@
 #include "ffi_exception.h"
 #include "ffi_media_source.h"
 #include <cstdint>
-#include <hilog/log.h>
 
-#define OHOS_LOG_DOMAIN 0xD001234
+
+
 
 namespace webrtc {
 

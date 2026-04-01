@@ -191,6 +191,99 @@ public enum ffiAudioSampleFormat {
     SAMPLE_FORMAT_S24LE | SAMPLE_FORMAT_S32LE | SAMPLE_FORMAT_F32LE
 }
 
+public enum facingModes {
+    USER | ENVIRONMENT | LEFT | RIGHT
+}
+
+public enum ohosScreenCaptureModes {
+    HOME_SCREEN | SPECIFIED_SCREEN | SPECIFIED_WINDOW
+}
+
+extend facingModes <: ToString & Equatable<facingModes> {
+    public static func GET(index: Int32): facingModes {
+        return match (index) {
+            case 0 => USER
+            case 1 => ENVIRONMENT
+            case 2 => LEFT
+            case 3 => RIGHT
+            case _ => throw Webrtc4cjException("not found.")
+        }
+    }
+
+    public static func GET(index: facingModes): Int32 {
+        return match (index) {
+            case USER => 0
+            case ENVIRONMENT => 1
+            case LEFT => 2
+            case RIGHT => 3
+        }
+    }
+
+    public func toString(): String {
+        return match (this) {
+            case USER => "user"
+            case ENVIRONMENT => "environment"
+            case LEFT => "left"
+            case RIGHT => "right"
+        }
+    }
+
+    public operator func ==(rhs: facingModes): Bool {
+        return match ((this, rhs)) {
+            case (USER, USER) => true
+            case (ENVIRONMENT, ENVIRONMENT) => true
+            case (LEFT, LEFT) => true
+            case (RIGHT, RIGHT) => true
+            case _ => false
+        }
+    }
+
+    public operator func !=(rhs: facingModes): Bool {
+        return !(this == rhs)
+    }
+}
+
+extend ohosScreenCaptureModes <: ToString & Equatable<ohosScreenCaptureModes> {
+    public static func GET(index: Int32): ohosScreenCaptureModes {
+        return match (index) {
+            case 0 => HOME_SCREEN
+            case 1 => SPECIFIED_SCREEN
+            case 2 => SPECIFIED_WINDOW
+            case _ => throw Webrtc4cjException("not found.")
+        }
+    }
+
+    public static func GET(index: ohosScreenCaptureModes): Int32 {
+        return match (index) {
+            case HOME_SCREEN => 0
+            case SPECIFIED_SCREEN => 1
+            case SPECIFIED_WINDOW => 2
+        }
+    }
+
+    public func toString(): String {
+        return match (this) {
+            case HOME_SCREEN => "home-screen"
+            case SPECIFIED_SCREEN => "specified-screen"
+            case SPECIFIED_WINDOW => "specified-window"
+        }
+    }
+
+    public operator func ==(rhs: ohosScreenCaptureModes): Bool {
+        return match ((this, rhs)) {
+            case (HOME_SCREEN, HOME_SCREEN) => true
+            case (SPECIFIED_SCREEN, SPECIFIED_SCREEN) => true
+            case (SPECIFIED_WINDOW, SPECIFIED_WINDOW) => true
+            case _ => false
+        }
+    }
+
+    public operator func !=(rhs: ohosScreenCaptureModes): Bool {
+        return !(this == rhs)
+    }
+}
+
+
 extend ffiAudioSampleFormat <: ToString & Equatable<ffiAudioSampleFormat> {
     public static func GET(index: Int32): ffiAudioSampleFormat {
         return match (index) {
@@ -381,7 +474,6 @@ extend ffiSourceType <: ToString & Equatable<ffiSourceType> {
         return !(this == rhs)
     }
 }
-
 
 extend VideoEncoderAndDecoderMode <: ToString & Equatable<VideoEncoderAndDecoderMode> {
    public static func GET(index: Int32): VideoEncoderAndDecoderMode {

@@ -122,7 +122,7 @@ public class PeerConnectionFactory <: WebrtcClass {
 
 public class AudioSource <: WebrtcClass {
     init(pcf: PeerConnectionFactory, audioOptions: CJ_MediaTrackConstraintSet) {
-        super(unsafe {ffi_createAudioSource(pcf.ID, CJ_TO_CPP_DisplayMediaStreamOptions(audioOptions))}, this)
+        super(unsafe {ffi_createAudioSource(pcf.ID, CJ_TO_CPP_DisplayMediaStreamOptions(copyMediaTrackConstraintSet(audioOptions)))}, this)
     }
 }
 
@@ -152,7 +152,7 @@ public class AudioTrack <: MediaStreamTrack {
 
 public class VideoSource <: WebrtcClass {
     init(pcf: PeerConnectionFactory, ffiCVSP: CJ_MediaTrackConstraintSet, isScreen: Bool) {
-        super(unsafe{ffi_createVideoSource(pcf.ID, CJ_TO_CPP_DisplayMediaStreamOptions(ffiCVSP), isScreen)}, this)
+        super(unsafe{ffi_createVideoSource(pcf.ID, CJ_TO_CPP_DisplayMediaStreamOptions(copyMediaTrackConstraintSet(ffiCVSP)), isScreen)}, this)
     }
 }
 
@@ -268,7 +268,7 @@ public class MediaDevices <: WebrtcClass {
                                 audio: Bool,
                                 systemAudio: Bool): MediaStream
     {
-        var captureVideo: CJ_TO_CPP_DisplayMediaStreamOptions = CJ_TO_CPP_DisplayMediaStreamOptions(video)
+        var captureVideo: CJ_TO_CPP_DisplayMediaStreamOptions = CJ_TO_CPP_DisplayMediaStreamOptions(copyMediaTrackConstraintSet(video))
         var captureAudio: CJ_TO_CPP_DisplayMediaStreamOptions = CJ_TO_CPP_DisplayMediaStreamOptions(audio)
         var captureohosSystemAudio: CJ_TO_CPP_DisplayMediaStreamOptions = CJ_TO_CPP_DisplayMediaStreamOptions(systemAudio)
 
@@ -388,4 +388,30 @@ public func EnableLogToDebugOutput(logging: LoggingSeverity): Unit {
     unsafe {
         ffi_EnableLogToDebugOutput(LoggingSeverity.GET(logging))
     }
+}
+
+public func copyMediaTrackConstraintSet(constraintSet: CJ_MediaTrackConstraintSet): CJToCpp_MediaTrackConstraintSet {
+    var copy: CJToCpp_MediaTrackConstraintSet = CJToCpp_MediaTrackConstraintSet(width: constraintSet.width, 
+    height: constraintSet.height,
+    aspectRatio: constraintSet.aspectRatio,
+    frameRate: constraintSet.frameRate,
+    facingMode: constraintSet.facingMode.toString(),
+    resizeMode: constraintSet.resizeMode,
+    sampleRate: constraintSet.sampleRate,
+    sampleSize: constraintSet.sampleSize,
+    echoCancellation: constraintSet.echoCancellation,
+    autoGainControl: constraintSet.autoGainControl,
+    noiseSuppression: constraintSet.noiseSuppression,
+    latency: constraintSet.latency,
+    channelCount: constraintSet.channelCount,
+    deviceId: constraintSet.deviceId,
+    groupId: constraintSet.groupId,
+    ohosScreenCaptureMode: constraintSet.ohosScreenCaptureMode.toString(),
+    ohosScreenCaptureDisplayId: constraintSet.ohosScreenCaptureDisplayId,
+    ohosScreenCaptureMissionId: constraintSet.ohosScreenCaptureMissionId,
+    ohosScreenCaptureWindowFilter: constraintSet.ohosScreenCaptureWindowFilter,
+    ohosScreenCaptureAudioFilter: constraintSet.ohosScreenCaptureAudioFilter,
+    ohosScreenCaptureSkipPrivacyMode: constraintSet.ohosScreenCaptureSkipPrivacyMode,
+    ohosScreenCaptureAutoRotation: constraintSet.ohosScreenCaptureAutoRotation)
+    return copy
 }

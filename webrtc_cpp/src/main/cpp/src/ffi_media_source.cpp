@@ -30,31 +30,6 @@ rtc::scoped_refptr<OhosLocalAudioSource> FFIAudioSource::Get() const
     return source_;
 }
 
-// FFI::Value FFIAudioSource::GetState(const FFI::CallbackInfo& info)
-// {
-//     RTC_DLOG(LS_VERBOSE) << __FUNCTION__;
-
-//     if (!source_) {
-//         NAPI_THROW(Error::New(info.Env(), "Illegal state"), info.Env().Undefined());
-//     }
-
-//     auto state = source_->state();
-//     switch (state) {
-//         case MediaSourceInterface::kInitializing:
-//             return String::New(info.Env(), kEnumNameSourceStateInitializing);
-//         case MediaSourceInterface::kLive:
-//             return String::New(info.Env(), kEnumNameSourceStateLive);
-//         case MediaSourceInterface::kEnded:
-//             return String::New(info.Env(), kEnumNameSourceStateEnded);
-//         case MediaSourceInterface::kMuted:
-//             return String::New(info.Env(), kEnumNameSourceStateMuted);
-//         default:
-//             break;
-//     }
-
-//     NAPI_THROW(Error::New(info.Env(), "Invalid state"), info.Env().Undefined());
-// }
-
 void FFIAudioSource::Release()
 {
     RTC_DLOG(LS_VERBOSE) << __FUNCTION__;
@@ -94,32 +69,6 @@ FFIVideoSource::~FFIVideoSource()
 
 //    RemoveAllEventHandlers();
 }
-
-// FFI::Value FFIVideoSource::GetState(const FFI::CallbackInfo& info)
-// {
-//     RTC_DLOG(LS_VERBOSE) << __FUNCTION__;
-
-//     if (!source_) {
-//         NAPI_THROW(Error::New(info.Env(), "Illegal state"), info.Env().Undefined());
-//     }
-
-//     auto source = static_cast<VideoTrackSourceInterface*>(source_.get());
-//     auto state = source->state();
-//     switch (state) {
-//         case MediaSourceInterface::kInitializing:
-//             return String::New(info.Env(), kEnumNameSourceStateInitializing);
-//         case MediaSourceInterface::kLive:
-//             return String::New(info.Env(), kEnumNameSourceStateLive);
-//         case MediaSourceInterface::kEnded:
-//             return String::New(info.Env(), kEnumNameSourceStateEnded);
-//         case MediaSourceInterface::kMuted:
-//             return String::New(info.Env(), kEnumNameSourceStateMuted);
-//         default:
-//             break;
-//     }
-
-//     NAPI_THROW(Error::New(info.Env(), "Invalid state"), info.Env().Undefined());
-// }
 
 void FFIVideoSource::Release()
 {

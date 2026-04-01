@@ -105,10 +105,10 @@ typedef struct {
     CHAR_PTR ohosScreenCaptureAudioFilter;
     CHAR_PTR ohosScreenCaptureSkipPrivacyMode;
     bool ohosScreenCaptureAutoRotation;
-} CJ_MediaTrackConstraintSet;
+} CJToCpp_MediaTrackConstraintSet;
 
 typedef struct {
-    CJ_MediaTrackConstraintSet obj;
+    CJToCpp_MediaTrackConstraintSet obj;
     bool boolean;
     bool isBool;
 } CJ_TO_CPP_DisplayMediaStreamOptions;

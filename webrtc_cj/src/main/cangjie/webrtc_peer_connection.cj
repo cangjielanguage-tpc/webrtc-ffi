@@ -24,8 +24,6 @@ foreign func peerConnection_GetPendingLocalDescription(cpp_ptr: Int64): CJ_RTCSe
 foreign func peerConnection_GetPendingRemoteDescription(cpp_ptr: Int64): CJ_RTCSessionDescription
 foreign func peerConnection_GetSctp(cpp_ptr: Int64): Int64
 foreign func peerConnection_static_GenerateCertificate(cpp_ptr: CString): Int64
-foreign func peerConnection_deleteCJ_RTCTrackEvent(cpp_ptr: Int64): Unit
-foreign func peerConnection_deletePc(cpp_ptr: Int64): Unit
 
 public class RTCPeerConnection <: WebrtcClass {
 
@@ -420,19 +418,6 @@ public class RTCPeerConnection <: WebrtcClass {
                 LibC.free(cpp.RTCSdpType)
             }
             return result
-        }
-    }
-
-    public func deletePC(): Unit {
-        DelObject(this.ID)
-        unsafe {
-            peerConnection_deletePc(this.getID())
-        }
-    }
-
-    public func deleteRTCTrackEvent(): Unit {
-        unsafe {
-            peerConnection_deleteCJ_RTCTrackEvent(this.ID)
         }
     }
 }
