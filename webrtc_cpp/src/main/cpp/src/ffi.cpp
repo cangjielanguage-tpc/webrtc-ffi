@@ -3,7 +3,7 @@
 #include "logging/ffi_native_logging.h"
 #include "webrtc_func.h"
 #include <thread>
-#include <hilog/log.h>
+
 #include <cstdint>
 #include "webrtc_func.h"
 

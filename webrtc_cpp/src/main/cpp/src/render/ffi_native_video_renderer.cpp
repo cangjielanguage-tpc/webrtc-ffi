@@ -1,5 +1,5 @@
 #include "ffi_native_video_renderer.h"
-#define OHOS_LOG_DOMAIN 0xD001234
+
 
 namespace webrtc {
 ffiNativeVideoRenderer::ffiNativeVideoRenderer()
@@ -47,7 +47,7 @@ void ffiNativeVideoRenderer::ffiNativeVideoRendererInit(char* surfaceId)
     sharedContext_ = EglEnv::GetDefault().GetContext();
     auto nativeWindow = ohos::NativeWindow::CreateFromSurfaceId(std::stoull(*surfaceId_));
     if (nativeWindow.IsEmpty()) {
-        OH_LOG_Print(LOG_APP, LOG_ERROR, OHOS_LOG_DOMAIN, "webrtc", "CreateFromSurfaceId failed");
+        CANGJIE_THROW("CreateFromSurfaceId failed");
     }
     renderer_ = adapter::NativeWindowRendererGl::Create(nativeWindow, sharedContext_, "native-window-renderer");
 }

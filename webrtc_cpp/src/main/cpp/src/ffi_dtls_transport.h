@@ -9,7 +9,7 @@
 #include "peer_connection_factory.h"
 #include "ffi_ice_transport.h"
 
-#include <hilog/log.h>
+
 
 namespace webrtc {
 
@@ -32,7 +32,6 @@ public:
     }
 
     ~ffiDtlsTransport() {
-        OH_LOG_Print(LOG_APP, LOG_ERROR, 66666, "ohos_webrtc", "----- ffiDtlsTransport::~ffiDtlsTransport");
     }
 
 public:

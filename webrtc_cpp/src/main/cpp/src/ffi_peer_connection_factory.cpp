@@ -212,9 +212,11 @@ bool ffiValidateAndCopyConstraint(CHAR_PTR ffiCreateVideoSourceChar,
     std::string& errorMessage)
 {
     std::string ffiCreateVideoSourceString(ffiCreateVideoSourceChar);
+    delete[] ffiCreateVideoSourceChar;
+    ffiCreateVideoSourceChar = nullptr;
 
     if (ffiCreateVideoSourceString.compare("") && NapiMediaConstraints::IsConstraintSupported(constraint.GetName())) {
-        if (!ffiValidateAndCopyStringConstraint(ffiCreateVideoSourceChar, nakedTreatment, constraint, errorMessage)) {
+        if (!ffiValidateAndCopyStringConstraint(ffiCreateVideoSourceString, nakedTreatment, constraint, errorMessage)) {
             return false;
         }
     }
@@ -264,17 +266,15 @@ void ffiCopyDoubleConstraint(double value, NakedValueDisposition nakedTreatment,
     }
 }
 
-bool ffiValidateAndCopyStringConstraint(CHAR_PTR ffiCreateVideoSourceChar,
+bool ffiValidateAndCopyStringConstraint(std::string ffiCreateVideoSourceString,
     NakedValueDisposition nakedTreatment,
     StringConstraint& constraint,
     std::string& errorMessage)
 {
-    if (!ffiValidateStringConstraint(ffiCreateVideoSourceChar, errorMessage)) {
+    if (!ffiValidateStringConstraint(ffiCreateVideoSourceString, errorMessage)) {
         return false;
     }
-
-    std::string ffiCreateVideoSourceString(ffiCreateVideoSourceChar);
-
+    
     switch (nakedTreatment) {
         case NakedValueDisposition::kTreatAsIdeal:
             constraint.SetIdeal(ffiCreateVideoSourceString);
@@ -287,9 +287,8 @@ bool ffiValidateAndCopyStringConstraint(CHAR_PTR ffiCreateVideoSourceChar,
     return true;
 }
 
-bool ffiValidateStringConstraint(CHAR_PTR ffiCreateVideoSourceChar, std::string& errorMessage)
+bool ffiValidateStringConstraint(std::string ffiCreateVideoSourceString, std::string& errorMessage)
 {
-    std::string ffiCreateVideoSourceString(ffiCreateVideoSourceChar);
     auto ret_ValidateString = ValidateString(ffiCreateVideoSourceString, errorMessage);
     return ret_ValidateString;
 }
@@ -317,7 +316,7 @@ void ffiValidateAndCopyConstraint(bool ffiCreateVideoSourceBool,
     }
 }
 
-bool ffiValidateAndCopyConstraintSetExtension(CJ_MediaTrackConstraintSet cjMediaTrackConstraintSet,
+bool ffiValidateAndCopyConstraintSetExtension(CJToCpp_MediaTrackConstraintSet cjMediaTrackConstraintSet,
     NakedValueDisposition nakedTreatment,
     MediaTrackConstraintSet& trackConstraints,
     std::string& errorMessage)

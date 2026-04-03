@@ -4,10 +4,6 @@
 #include "api/video_codecs/video_encoder_factory.h"
 #include "render/egl_env.h"
 
-#include "hilog/log.h"
-
-#define OHOS_LOG_DOMAIN 0xD001234
-
 namespace webrtc {
 
 class ffiHardwareVideoEncoderFactory {
