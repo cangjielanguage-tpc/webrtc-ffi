@@ -1,6 +1,6 @@
 {
   "name": "@cangjie-tpc/webrtc",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "webrtc-ffi是一个视频、音频连接共享库，webrtc_cj是webrtc_cpp库的胶水层模块，为上层提供了调用视频音频的采集、渲染、连接等功能的接口",
   "main": "",
   "author": "cangjie-tpc",

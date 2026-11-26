@@ -1,6 +1,6 @@
 {
   "name": "@cangjie-tpc/webrtc_hybrid",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "webrtc-ffi是一个视频、音频连接共享库，webrtc_cpp适配了视频音频的采集、渲染连接功能的底层实现",
   "main": "Index.ets",
   "author": "cangjie-tpc",

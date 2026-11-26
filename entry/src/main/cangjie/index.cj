@@ -22,7 +22,6 @@ import ohos.prompt_action.PromptAction
 import kit.AudioKit.*
 import ohos.file_fs.*
 import webrtc_cj.*
-import ohos.state_macro_manage_ndk.r
 
 
 let Index_WebRTC_TAG: String = "[Index]"
